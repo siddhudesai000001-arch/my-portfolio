@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Font families */
+:root {
+  --font-head: 'Orbitron', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+/* Global */
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Headline using Orbitron */
+.h-futuristic {
+  font-family: var(--font-head);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Smooth transitions */
+* {
+  transition: background-color 0.22s ease, color 0.22s ease, transform 0.12s ease;
+}
+
+/* Loader stripe */
+@keyframes loader-stripe {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+.animate-loader-fast > div { animation: loader-stripe 0.9s linear infinite; }
+
+/* gradient shifting background overlay */
+@keyframes shiftGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.gradient-shift {
+  background: linear-gradient(120deg, rgba(99,102,241,0.12), rgba(236,72,153,0.10), rgba(59,130,246,0.10));
+  background-size: 300% 300%;
+  animation: shiftGradient 9s ease-in-out infinite;
+}
+
+/* floating orbs */
+.orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(40px);
+  opacity: 0.18;
+}
+.orb-1 { width: 220px; height: 220px; left: 6%; top: 8%; background: rgba(99,102,241,0.25); transform: translateZ(0); }
+.orb-2 { width: 160px; height: 160px; right: 10%; top: 12%; background: rgba(236,72,153,0.18); }
+.orb-3 { width: 260px; height: 260px; left: 30%; bottom: 8%; background: rgba(59,130,246,0.12); }
+
+/* glass backgrounds */
+.bg-white\/3 { background-color: rgba(255,255,255,0.03); }
+
+/* responsive tweaks */
+@media (max-width: 768px) {
+  .text-5xl { font-size: 2.25rem; }
+  .md\:text-6xl { font-size: 2.5rem; }
+}
+
+/* skill bar fill using CSS variable set by JS */
+[data-target] { --bar: 0%; }
+[data-target] > div { width: var(--bar); transition: width 1.2s cubic-bezier(.2,.9,.2,1); height: 100%; }
+
+/* perspective helper for tilt */
+.perspective { transform-style: preserve-3d; perspective: 1200px; }
+
+/* subtle shadow on cards */
+.shadow-2xl { box-shadow: 0 12px 40px rgba(2,6,23,0.6); }
+
+/* card sizes (increased) */
+.min-h-\[220px\] { min-height: 220px; }
+.min-h-\[240px\] { min-height: 240px; }
+.min-h-\[260px\] { min-height: 260px; }
+.min-h-\[280px\] { min-height: 280px; }
+.rounded-3xl { border-radius: 1rem; }
+
+/* assemble section */
+.scroll-assemble-section { padding-top: 1rem; padding-bottom: 2.5rem; }
+.assemble-svg { display: block; max-width: 900px; width: 100%; height: auto; }
+.assemble-svg path, .assemble-svg rect, .assemble-svg circle, .assemble-svg ellipse {
+  vector-effect: non-scaling-stroke;
+}
+.assemble-svg path { stroke-opacity: 0.95; }
+
+/* buttons micro interactions */
+button, a.button {
+  will-change: transform;
+}
+button:active, a.button:active { transform: translateY(1px) scale(0.998); }
+
+/* accessibility: reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
